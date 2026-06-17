@@ -67,6 +67,38 @@
   .no-dl{font-size:11px;color:#A32D2D;margin-top:8px;padding:8px 12px;background:#FCEBEB;border-radius:8px;line-height:1.6;}
   .footer{max-width:480px;margin:0 auto;padding:0 20px 32px;text-align:center;font-size:12px;color:var(--text3);line-height:1.8;}
   .footer-brand{font-size:13px;font-weight:600;color:var(--pink);margin-bottom:4px;}
+
+  /* ── TEMPLATE GENERATOR ── */
+  .gen-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  .gen-field label{font-size:12px;color:var(--text3);display:block;margin-bottom:4px;}
+  .gen-field input,.gen-field select{width:100%;height:38px;border:0.5px solid var(--sep);border-radius:10px;padding:0 12px;font-size:14px;font-family:var(--font);background:#fff;color:var(--text);box-sizing:border-box;}
+  .gen-field select{margin-bottom:14px;}
+  .gen-dpi{background:var(--bg);border-radius:10px;padding:11px 14px;margin-bottom:14px;display:flex;justify-content:space-between;font-size:13px;}
+  .gen-dpi span:first-child{color:var(--text3);}
+  .gen-dpi span:last-child{font-weight:500;}
+  .gen-err{display:none;font-size:12px;color:#A32D2D;margin:0 0 10px;}
+  .gen-btn{width:100%;height:44px;border:none;border-radius:12px;background:var(--pink);color:#fff;font-size:15px;font-weight:600;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-bottom:16px;}
+  .gen-btn:disabled{background:#D3D1C7;cursor:not-allowed;}
+  .gen-note{border-top:0.5px solid var(--sep);padding-top:14px;font-size:13px;line-height:1.7;color:var(--text2);}
+  .gen-note p{margin:0 0 8px;}
+  .gen-note p:last-child{margin:0;}
+  .gen-note b{color:var(--text);font-weight:600;}
+
+  /* ── TEMPLATE LIST / FILTER ── */
+  .tpl-search{position:relative;margin-bottom:12px;}
+  .tpl-search input{width:100%;height:38px;border:0.5px solid var(--sep);border-radius:10px;padding:0 12px 0 34px;font-size:14px;font-family:var(--font);background:#fff;color:var(--text);box-sizing:border-box;}
+  .tpl-search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text3);}
+  .tpl-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px;border-bottom:0.5px solid var(--sep);scrollbar-width:none;}
+  .tpl-pills::-webkit-scrollbar{display:none;}
+  .tpl-pill{flex-shrink:0;font-size:12px;padding:6px 13px;border-radius:20px;cursor:pointer;border:0.5px solid var(--sep);background:var(--bg);color:var(--text2);font-family:var(--font);white-space:nowrap;}
+  .tpl-pill.active{background:var(--text);color:#fff;border-color:var(--text);font-weight:500;}
+  .tpl-count{font-size:12px;color:var(--text3);margin:0 0 8px 2px;}
+  .tpl-list{display:flex;flex-direction:column;gap:8px;}
+  .tpl-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:0.5px solid var(--sep);border-radius:10px;text-decoration:none;color:var(--text);background:#fff;}
+  .tpl-row-ico{font-size:17px;color:#007AFF;flex-shrink:0;}
+  .tpl-row-name{flex:1;font-size:13px;line-height:1.4;}
+  .tpl-row-arrow{font-size:14px;color:#C7C7CC;flex-shrink:0;}
+  .tpl-empty{display:none;font-size:13px;color:var(--text3);text-align:center;padding:1rem 0;margin:0;}
 </style>
 </head>
 <body>
@@ -80,6 +112,7 @@
   <a class="anchor-pill active" href="#sec-photo">📷 ส่งรูปถ่าย</a>
   <a class="anchor-pill" href="#sec-sticker100">🎨 สติ๊กเกอร์ 100%</a>
   <a class="anchor-pill" href="#sec-sticker50">📄 สติ๊กเกอร์ 50%</a>
+  <a class="anchor-pill" href="#sec-template">📁 เทมเพลต</a>
 </div>
 
 <div class="body">
@@ -184,6 +217,50 @@
     </div>
   </div>
 
+  <!-- SECTION 4: TEMPLATES -->
+  <div id="sec-template">
+    <div class="sec-label">สร้างเทมเพลตขนาดกำหนดเอง</div>
+    <div class="ios-card" style="padding:16px;">
+      <div class="gen-row">
+        <div class="gen-field">
+          <label>กว้าง</label>
+          <input id="genW" type="number" step="0.01" value="2" inputmode="decimal" oninput="genCalc()">
+        </div>
+        <div class="gen-field">
+          <label>สูง</label>
+          <input id="genH" type="number" step="0.01" value="6" inputmode="decimal" oninput="genCalc()">
+        </div>
+      </div>
+      <div class="gen-field">
+        <label>หน่วย</label>
+        <select id="genUnit" onchange="genCalc()">
+          <option value="in" selected>นิ้ว</option>
+          <option value="cm">เซนติเมตร</option>
+        </select>
+      </div>
+      <div class="gen-dpi"><span>ความละเอียด</span><span>300 DPI</span></div>
+      <p id="genErr" class="gen-err">ขนาดต้องอยู่ระหว่าง 1.5x1.5 นิ้ว ถึง A4 (8.27x11.69 นิ้ว) ค่ะ</p>
+      <button id="genBtn" class="gen-btn" onclick="genDownload()">⬇️ ดาวน์โหลดเทมเพลต</button>
+      <div class="gen-note">
+        <p>💾 เซฟหน้ากระดาษนี้ไปออกแบบต่อได้เลย ใช้งานกับโปรแกรมที่ถนัด เช่น Canva, Photoshop, ibis Paint หรือโปรแกรมอื่น ๆ</p>
+        <p>✂️ งานสติ๊กเกอร์/ไดคัท → ปิดการมองเห็นเลเยอร์พื้นหลัง (สีขาว) ก่อนเซฟ แล้วเซฟเป็นไฟล์ <b>PNG</b></p>
+        <p>📷 งานรูปภาพ/โพลารอยด์ → เซฟเป็นไฟล์ <b>JPG</b> ได้เลย</p>
+      </div>
+    </div>
+
+    <div class="sec-label" style="margin-top:24px;">เทมเพลตที่มีอยู่แล้ว</div>
+    <div class="ios-card" style="padding:16px;">
+      <div class="tpl-search">
+        <span class="tpl-search-ico">🔍</span>
+        <input id="tplSearch" type="text" placeholder="ค้นหาเทมเพลต เช่น โพลารอยด์ 2x6" oninput="tplFilter()">
+      </div>
+      <div class="tpl-pills" id="tplPills"></div>
+      <p class="tpl-count" id="tplCount"></p>
+      <div class="tpl-list" id="tplList"></div>
+      <p class="tpl-empty" id="tplEmpty">ไม่พบเทมเพลตที่ค้นหาค่ะ</p>
+    </div>
+  </div>
+
 </div>
 
 <div class="footer">
@@ -237,7 +314,7 @@ function addSwipe(key) {
 ['photo','s100','s50'].forEach(k => { buildDots(k); addSwipe(k); });
 
 // anchor active on scroll
-const sections = ['sec-photo','sec-sticker100','sec-sticker50'];
+const sections = ['sec-photo','sec-sticker100','sec-sticker50','sec-template'];
 const pills = document.querySelectorAll('.anchor-pill');
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -256,6 +333,125 @@ document.querySelectorAll('.anchor-pill').forEach(pill => {
     if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
   });
 });
+
+// ── TEMPLATE GENERATOR ──
+const GEN_MIN_IN = 1.5;
+const GEN_MAX_W_IN = 8.27;
+const GEN_MAX_H_IN = 11.69;
+const GEN_DPI = 300;
+
+function genToInches(val, unit) {
+  return unit === 'cm' ? val / 2.54 : val;
+}
+
+function genCalc() {
+  const w = parseFloat(document.getElementById('genW').value) || 0;
+  const h = parseFloat(document.getElementById('genH').value) || 0;
+  const unit = document.getElementById('genUnit').value;
+  const wIn = genToInches(w, unit);
+  const hIn = genToInches(h, unit);
+  const valid = wIn >= GEN_MIN_IN && hIn >= GEN_MIN_IN && wIn <= GEN_MAX_W_IN && hIn <= GEN_MAX_H_IN;
+  document.getElementById('genErr').style.display = valid ? 'none' : 'block';
+  document.getElementById('genBtn').disabled = !valid;
+}
+
+function genDownload() {
+  const w = parseFloat(document.getElementById('genW').value) || 0;
+  const h = parseFloat(document.getElementById('genH').value) || 0;
+  const unit = document.getElementById('genUnit').value;
+  const wIn = genToInches(w, unit);
+  const hIn = genToInches(h, unit);
+  const pxW = Math.round(wIn * GEN_DPI);
+  const pxH = Math.round(hIn * GEN_DPI);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = pxW;
+  canvas.height = pxH;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, pxW, pxH);
+
+  canvas.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'PT_template_' + pxW + 'x' + pxH + '.jpg';
+    a.click();
+    URL.revokeObjectURL(url);
+  }, 'image/jpeg', 1.0);
+}
+
+genCalc();
+
+// ── TEMPLATE LIST ──
+const tplData = [
+  {name:"2x6 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1S-tAg1hO0DI5M2tV9wZPvkVbZhIGGNeT?usp=drive_link"},
+  {name:"2x3 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1iZDf2-sWsWzGO01lLqymJ3mhv6k6nxrW?usp=drive_link"},
+  {name:"2x4 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1isoWJWY5pKs-H1QB-bAG0WgqYgNqmg6g?usp=drive_link"},
+  {name:"การ์ดพับ", cat:"รูป", url:"https://drive.google.com/drive/folders/1HbHxDVmA6Fs2EXzNm-6uyClvLPducmP3?usp=drive_link"},
+  {name:"ตั๋วไดคัท", cat:"รูป", url:"https://drive.google.com/drive/folders/1nq1hlUT2fxe_RF5rZZ3NZIF6b5FdZVYp?usp=drive_link"},
+  {name:"ยาดมโป๊ยเซียน", cat:"STICKER", url:"https://drive.google.com/drive/folders/1K1fA9c5l6iCaIhEsCp9Xr8iMofuoQPgj?usp=drive_link"},
+  {name:"ยาดมหงส์ไทย", cat:"STICKER", url:"https://drive.google.com/drive/folders/1p8VGg4DdyxKgaYDssFH7l8qmNDB_mZyj?usp=drive_link"},
+  {name:"STICKER ติดบัตร ATM", cat:"STICKER", url:"https://drive.google.com/drive/folders/1gD-vyFnWLYfSQqFr7rq8xQgcmENKuxDj?usp=drive_link"},
+  {name:"ขนาด 3.5x5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1QksZHw-pbzjj7Phi-kwSqDIo8xTOKhez/view?usp=drive_link"},
+  {name:"ขนาด 3x3 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1aDYCrxdp58OnQL9a-frKIN4EIHdI6Stw/view?usp=drive_link"},
+  {name:"ขนาด 3x4 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1Wn10k5sG3_vvn9OUJgPt4kbPrs0dN_C8/view?usp=drive_link"},
+  {name:"หัวแพ็ก 3x1.5 นิ้ว (ออกแบบ 2 ชิ้น หน้า+หลัง)", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1YnTzk35U3lv94vQvxkjmrpQJhUF7l9P4/view?usp=drive_link"},
+  {name:"หัวแพ็ก 5x1.5 นิ้ว (ออกแบบ 2 ชิ้น หน้า+หลัง สำหรับแพ็ก 4x6 นิ้วขึ้นไป)", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1LW7C7glNhWgRkRNvmZjuIlrl5hjEr7l9/view?usp=drive_link"},
+  {name:"กระดาษรอง 3x3 นิ้ว", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1PHVIETic4ipBKJqiZK2C0aZh7Et3FQZu/view?usp=drive_link"},
+  {name:"พวงกุญแจรูปภาพ", cat:"พวงกุญแจ", url:"https://drive.google.com/file/d/1_MsQNbZClkxY3z_tZKGV2bvG2Ofr9aMl/view?usp=drive_link"},
+  {name:"ไอดี 8 ช่อง (4x6 นิ้ว)", cat:"รูป", url:"https://drive.google.com/file/d/13hElWeJ5DekEW0sdMsJVa18wWbZS0FoR/view?usp=drive_link"},
+  {name:"รูปอัด 4x6 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1S9aPIOh4_rxZDdV0yE5Fq5azspspnsLY/view?usp=drive_link"},
+  {name:"ไอดี 4 ช่อง (6x8 cm)", cat:"รูป", url:"https://drive.google.com/file/d/15QhroqG_J_D3FveQPOiWOgESE3FX2yHQ/view?usp=drive_link"},
+  {name:"รูปติดบัตร 2 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1DZgEsZetKij-wuW3cPV_v6RwoO7cp-hv/view?usp=drive_link"},
+  {name:"รูปติดบัตร 1 นิ้ว / 1.5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/15nBn49KB6UziXDG8GG-J0XlkhZLb4ns_/view?usp=drive_link"},
+  {name:"Photocard", cat:"รูป", url:"https://drive.google.com/file/d/17V3FOa6hzaUhLFYGvK8ZbiEfAPaihPvX/view?usp=drive_link"},
+  {name:"รูปอัด 2.5x3.5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1_asgtPvs3vO9PiK5WX333RvHKGmZ9qHI/view?usp=drive_link"}
+];
+
+const tplCats = ["ทั้งหมด","รูป","STICKER","แพ็กเกจจิ้ง","พวงกุญแจ"];
+let tplActiveCat = "ทั้งหมด";
+
+function tplBuildPills() {
+  const wrap = document.getElementById('tplPills');
+  wrap.innerHTML = '';
+  tplCats.forEach(c => {
+    const pill = document.createElement('div');
+    pill.className = 'tpl-pill' + (c === tplActiveCat ? ' active' : '');
+    pill.textContent = c;
+    pill.onclick = () => { tplActiveCat = c; tplBuildPills(); tplFilter(); };
+    wrap.appendChild(pill);
+  });
+}
+
+function tplRender(items) {
+  const list = document.getElementById('tplList');
+  const empty = document.getElementById('tplEmpty');
+  const count = document.getElementById('tplCount');
+  list.innerHTML = '';
+  count.textContent = items.length + ' เทมเพลต';
+  if (items.length === 0) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  items.forEach(t => {
+    const isFolder = t.url.includes('/folders/');
+    const row = document.createElement('a');
+    row.href = t.url;
+    row.target = '_blank';
+    row.className = 'tpl-row';
+    row.innerHTML = `<span class="tpl-row-ico">${isFolder ? '📁' : '📄'}</span><span class="tpl-row-name">${t.name}</span><span class="tpl-row-arrow">›</span>`;
+    list.appendChild(row);
+  });
+}
+
+function tplFilter() {
+  const q = document.getElementById('tplSearch').value.trim().toLowerCase();
+  let filtered = tplActiveCat === "ทั้งหมด" ? tplData : tplData.filter(t => t.cat === tplActiveCat);
+  if (q) filtered = filtered.filter(t => t.name.toLowerCase().includes(q));
+  tplRender(filtered);
+}
+
+tplBuildPills();
+tplRender(tplData);
 </script>
 </body>
 </html>
