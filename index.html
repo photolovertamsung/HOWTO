@@ -2,456 +2,289 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>วิธีส่งรูป & ไฟล์ — Polaroid Tamsung</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Polaroid Tamsung | วิธีส่งไฟล์งานผลิต</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;600;700;800&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
   :root{
-    --pink:#D4537E;--pink-light:#FBEAF0;--pink-mid:#f4c0d1;
-    --text:#1C1C1E;--text2:#48484A;--text3:#8E8E93;
-    --bg:#F2F2F7;--card:#FFFFFF;--sep:rgba(0,0,0,0.08);
-    --warn-bg:#FFF3CD;--radius:14px;
-    --font:'Prompt',-apple-system,BlinkMacSystemFont,sans-serif;
+    --stripe-a: #fff6f9;
+    --stripe-b: #ffd9e7;
+    --cream: #fffaf2;
+    --card-border: #2b2620;
+    --ink: #2b2620;
+    --ink-soft: #6b5f57;
+    --pink: #ffb8d2;
+    --pink-deep: #ff8fb8;
+    --blue: #bfe1ee;
+    --blue-deep: #8fc6dc;
+    --butter: #fdecac;
+    --butter-deep: #f7d876;
+    --shadow: 3px 4px 0 rgba(43,38,32,0.9);
+    --shadow-sm: 2px 3px 0 rgba(43,38,32,0.9);
   }
-  body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,24px);}
 
-  .nav{position:sticky;top:0;z-index:100;background:rgba(242,242,247,0.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:14px 20px 10px;border-bottom:0.5px solid var(--sep);}
-  .nav-title{font-size:17px;font-weight:600;color:var(--text);letter-spacing:-0.3px;}
-  .nav-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  .anchor-bar{position:sticky;top:61px;z-index:99;background:rgba(242,242,247,0.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);display:flex;gap:8px;padding:8px 20px 10px;overflow-x:auto;border-bottom:0.5px solid var(--sep);scrollbar-width:none;}
-  .anchor-bar::-webkit-scrollbar{display:none;}
-  .anchor-pill{flex-shrink:0;background:var(--card);border:0.5px solid var(--sep);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:500;color:var(--text2);cursor:pointer;white-space:nowrap;text-decoration:none;font-family:var(--font);transition:background 0.15s,color 0.15s,border-color 0.15s;}
-  .anchor-pill:hover,.anchor-pill.active{background:var(--pink);color:#fff;border-color:var(--pink);}
+  html, body { margin:0; padding:0; }
 
-  .body{max-width:480px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:28px;}
+  body {
+    min-height: 100dvh;
+    font-family: "Mali", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background-color: var(--stripe-a);
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--stripe-a) 0px,
+      var(--stripe-a) 22px,
+      var(--stripe-b) 22px,
+      var(--stripe-b) 44px
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
+    -webkit-font-smoothing: antialiased;
+  }
 
-  .sec-label{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:8px;padding-left:4px;}
+  .board {
+    width: 100%;
+    max-width: 440px;
+    background: var(--cream);
+    border: 3px solid var(--card-border);
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 rgba(43,38,32,0.85);
+    padding: 26px 20px 24px;
+    position: relative;
+    animation: popIn 0.5s ease both;
+  }
 
-  .ios-card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:0.5px solid var(--sep);}
-  .ios-row{display:flex;align-items:center;padding:13px 16px;gap:12px;border-bottom:0.5px solid var(--sep);}
-  .row-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-  .icon-green{background:#34C759;}
-  .icon-blue{background:#007AFF;}
-  .icon-gray{background:#E5E5EA;}
-  .row-body{flex:1;min-width:0;}
-  .row-title{font-size:14px;font-weight:500;color:var(--text);line-height:1.3;}
-  .row-sub{font-size:12px;color:var(--text3);margin-top:2px;}
-  .row-chevron{color:#C7C7CC;font-size:16px;flex-shrink:0;}
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
-  /* ── SLIDER ── */
-  .slider-wrap{position:relative;margin:0;background:var(--bg);border-top:0.5px solid var(--sep);}
-  .slider-track{display:flex;overflow:hidden;}
-  .slide{min-width:100%;position:relative;background:#000;}
-  .slide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;}
-  .slide-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.85);border:none;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);z-index:2;transition:background 0.15s;}
-  .slide-btn:hover{background:#fff;}
-  .slide-prev{left:10px;}
-  .slide-next{right:10px;}
-  .slide-dots{display:flex;justify-content:center;gap:5px;padding:10px 0 12px;}
-  .dot{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,0.15);transition:background 0.2s,transform 0.2s;}
-  .dot.active{background:var(--pink);transform:scale(1.25);}
-  .slide-counter{position:absolute;bottom:50px;right:12px;background:rgba(0,0,0,0.45);color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;font-family:var(--font);}
+  .tag {
+    position: absolute;
+    top: -16px;
+    left: 22px;
+    background: var(--butter);
+    border: 2.5px solid var(--card-border);
+    border-radius: 8px;
+    padding: 5px 14px;
+    font-family: "Baloo Thambi 2", "Mali", sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    transform: rotate(-4deg);
+    box-shadow: var(--shadow-sm);
+  }
 
-  .warn-box{background:var(--warn-bg);border-radius:var(--radius);padding:13px 16px;display:flex;gap:10px;align-items:flex-start;border:0.5px solid rgba(255,214,10,0.4);}
-  .warn-ico{font-size:16px;flex-shrink:0;margin-top:1px;}
-  .warn-body{flex:1;}
-  .warn-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;}
-  .warn-list{font-size:12px;color:var(--text2);line-height:2;}
+  .top { text-align: center; padding-top: 10px; margin-bottom: 22px; }
 
-  .example-btn{display:flex;align-items:center;gap:8px;background:var(--pink-light,#FBEAF0);border:1px solid var(--pink-mid,#f4c0d1);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:500;color:var(--pink);text-decoration:none;font-family:var(--font);transition:background 0.15s;}
-  .example-btn:hover{background:#f4c0d1;}
+  h1 {
+    font-family: "Baloo Thambi 2", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: var(--ink);
+    line-height: 1.25;
+  }
 
-  .no-dl{font-size:11px;color:#A32D2D;margin-top:8px;padding:8px 12px;background:#FCEBEB;border-radius:8px;line-height:1.6;}
-  .footer{max-width:480px;margin:0 auto;padding:0 20px 32px;text-align:center;font-size:12px;color:var(--text3);line-height:1.8;}
-  .footer-brand{font-size:13px;font-weight:600;color:var(--pink);margin-bottom:4px;}
+  .subtitle {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.5;
+    font-weight: 500;
+  }
 
-  /* ── TEMPLATE GENERATOR ── */
-  .gen-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
-  .gen-field label{font-size:12px;color:var(--text3);display:block;margin-bottom:4px;}
-  .gen-field input,.gen-field select{width:100%;height:38px;border:0.5px solid var(--sep);border-radius:10px;padding:0 12px;font-size:14px;font-family:var(--font);background:#fff;color:var(--text);box-sizing:border-box;}
-  .gen-field select{margin-bottom:14px;}
-  .gen-dpi{background:var(--bg);border-radius:10px;padding:11px 14px;margin-bottom:14px;display:flex;justify-content:space-between;font-size:13px;}
-  .gen-dpi span:first-child{color:var(--text3);}
-  .gen-dpi span:last-child{font-weight:500;}
-  .gen-err{display:none;font-size:12px;color:#A32D2D;margin:0 0 10px;}
-  .gen-btn{width:100%;height:44px;border:none;border-radius:12px;background:var(--pink);color:#fff;font-size:15px;font-weight:600;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-bottom:16px;}
-  .gen-btn:disabled{background:#D3D1C7;cursor:not-allowed;}
-  .gen-note{border-top:0.5px solid var(--sep);padding-top:14px;font-size:13px;line-height:1.7;color:var(--text2);}
-  .gen-note p{margin:0 0 8px;}
-  .gen-note p:last-child{margin:0;}
-  .gen-note b{color:var(--text);font-weight:600;}
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
 
-  /* ── TEMPLATE LIST / FILTER ── */
-  .tpl-search{position:relative;margin-bottom:12px;}
-  .tpl-search input{width:100%;height:38px;border:0.5px solid var(--sep);border-radius:10px;padding:0 12px 0 34px;font-size:14px;font-family:var(--font);background:#fff;color:var(--text);box-sizing:border-box;}
-  .tpl-search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text3);}
-  .tpl-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:10px;border-bottom:0.5px solid var(--sep);scrollbar-width:none;}
-  .tpl-pills::-webkit-scrollbar{display:none;}
-  .tpl-pill{flex-shrink:0;font-size:12px;padding:6px 13px;border-radius:20px;cursor:pointer;border:0.5px solid var(--sep);background:var(--bg);color:var(--text2);font-family:var(--font);white-space:nowrap;}
-  .tpl-pill.active{background:var(--text);color:#fff;border-color:var(--text);font-weight:500;}
-  .tpl-count{font-size:12px;color:var(--text3);margin:0 0 8px 2px;}
-  .tpl-list{display:flex;flex-direction:column;gap:8px;}
-  .tpl-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:0.5px solid var(--sep);border-radius:10px;text-decoration:none;color:var(--text);background:#fff;}
-  .tpl-row-ico{font-size:17px;color:#007AFF;flex-shrink:0;}
-  .tpl-row-name{flex:1;font-size:13px;line-height:1.4;}
-  .tpl-row-arrow{font-size:14px;color:#C7C7CC;flex-shrink:0;}
-  .tpl-empty{display:none;font-size:13px;color:var(--text3);text-align:center;padding:1rem 0;margin:0;}
+  .card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 2.5px solid var(--card-border);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:active {
+    transform: translate(2px, 3px);
+    box-shadow: 1px 1px 0 rgba(43,38,32,0.9);
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 5px 6px 0 rgba(43,38,32,0.9);
+    }
+  }
+
+  .card.photo { background: linear-gradient(180deg, #fff 0%, #fff 100%); }
+  .card.dc50  { }
+  .card.dc100 { }
+
+  .icon-wrap {
+    flex: 0 0 auto;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2.5px solid var(--card-border);
+  }
+  .icon-wrap svg { width: 24px; height: 24px; }
+
+  .card.photo .icon-wrap { background: var(--pink); }
+  .card.dc50  .icon-wrap { background: var(--blue); }
+  .card.dc100 .icon-wrap { background: var(--butter); }
+
+  .card-body { flex: 1 1 auto; min-width: 0; }
+
+  .card-title {
+    font-family: "Baloo Thambi 2", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 3px;
+    color: var(--ink);
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .chevron {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+  }
+  .chevron svg { width: 13px; height: 13px; }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .footer {
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  .footer p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .footer .brand {
+    font-family: "Baloo Thambi 2", sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .board { animation: none !important; }
+  }
 </style>
 </head>
 <body>
 
-<div class="nav">
-  <div class="nav-title">วิธีส่งรูป & ไฟล์</div>
-  <div class="nav-sub">Polaroid Tamsung</div>
-</div>
+  <div class="board">
+    <div class="tag">HOW TO ✦</div>
 
-<div class="anchor-bar">
-  <a class="anchor-pill active" href="#sec-photo">📷 ส่งรูปถ่าย</a>
-  <a class="anchor-pill" href="#sec-sticker100">🎨 สติ๊กเกอร์ 100%</a>
-  <a class="anchor-pill" href="#sec-sticker50">📄 สติ๊กเกอร์ 50%</a>
-  <a class="anchor-pill" href="#sec-template">📁 เทมเพลต</a>
-</div>
-
-<div class="body">
-
-  <!-- SECTION 1 -->
-  <div id="sec-photo">
-    <div class="sec-label">ส่งรูปถ่าย · โพลารอยด์</div>
-    <div class="ios-card">
-      <div class="ios-row">
-        <div class="row-icon icon-green">💬</div>
-        <div class="row-body"><div class="row-title">ส่งผ่าน LINE</div><div class="row-sub">ส่งรูปในแชทร้านได้เลยค่ะ</div></div>
-        <div class="row-chevron">›</div>
-      </div>
-      <div class="ios-row" style="border-bottom:none;">
-        <div class="row-icon icon-blue">☁️</div>
-        <div class="row-body"><div class="row-title">Google Drive</div><div class="row-sub">ตั้งค่าให้เข้าถึงได้ก่อนส่งลิงค์นะคะ</div></div>
-        <div class="row-chevron">›</div>
-      </div>
-      <div class="slider-wrap">
-        <div class="slider-track" id="track-photo">
-          <div class="slide"><img src="https://i.ibb.co/cSg0Qd0p/1-HOW-TO-1.png" alt="ส่งรูป step 1"></div>
-          <div class="slide"><img src="https://i.ibb.co/xqRWHTnW/1-HOW-TO-2.png" alt="ส่งรูป step 2"></div>
-        </div>
-        <button class="slide-btn slide-prev" onclick="slide('photo',-1)">‹</button>
-        <button class="slide-btn slide-next" onclick="slide('photo',1)">›</button>
-        <div class="slide-counter" id="counter-photo">1 / 2</div>
-        <div class="slide-dots" id="dots-photo"></div>
-      </div>
+    <div class="top">
+      <h1>วิธีส่งไฟล์งานผลิต</h1>
+      <p class="subtitle">แตะเพื่อดูวิธีเตรียมและส่งไฟล์งานแต่ละประเภท</p>
     </div>
-    <div class="warn-box" style="margin-top:10px;">
-      <div class="warn-ico">⚠️</div>
-      <div class="warn-body">
-        <div class="warn-title">ตรวจสอบก่อนส่งนะคะ</div>
-        <div class="warn-list">✅ จำนวนรูป &nbsp;·&nbsp; ✅ รายละเอียดออเดอร์</div>
-      </div>
+
+    <div class="stack">
+
+      <a class="card photo" href="https://drive.google.com/drive/folders/1fUIhuLXykxxnnqSVr8aDM7MF6BBEIl96?usp=sharing" target="_blank" rel="noopener">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="#2b2620" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 3v4h4" stroke="#2b2620" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 13h7M8.5 16h7M8.5 10h3" stroke="#2b2620" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">งานอัดรูป</p>
+          <p class="card-desc">วิธีเตรียมไฟล์และส่งงานอัดรูป</p>
+        </div>
+        <div class="chevron">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#2b2620" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+
+      <a class="card dc50" href="https://drive.google.com/drive/folders/1SE_KCvvGkbjfEvRRE2ZZEpwcQl8BfqrL" target="_blank" rel="noopener">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="#2b2620" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 3v4h4" stroke="#2b2620" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 13h7M8.5 16h7M8.5 10h3" stroke="#2b2620" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">สติ๊กเกอร์ไดคัต 50%</p>
+          <p class="card-desc">วิธีเตรียมไฟล์สติ๊กเกอร์ไดคัตขนาดครึ่งแผ่น</p>
+        </div>
+        <div class="chevron">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#2b2620" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+
+      <a class="card dc100" href="https://drive.google.com/drive/u/1/folders/1seiNwrN1yiPfuZvGIP5hzEsLF_McdEBr" target="_blank" rel="noopener">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="#2b2620" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 3v4h4" stroke="#2b2620" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 13h7M8.5 16h7M8.5 10h3" stroke="#2b2620" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">สติ๊กเกอร์ไดคัต 100%</p>
+          <p class="card-desc">วิธีเตรียมไฟล์สติ๊กเกอร์ไดคัตขนาดเต็มแผ่น</p>
+        </div>
+        <div class="chevron">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#2b2620" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+
     </div>
   </div>
 
-  <!-- SECTION 2 -->
-  <div id="sec-sticker100">
-    <div class="sec-label">สติ๊กเกอร์ไดคัท · 100%</div>
-    <div class="ios-card">
-      <div class="ios-row" style="border-bottom:none;">
-        <div class="row-icon icon-blue">☁️</div>
-        <div class="row-body"><div class="row-title">Google Drive เท่านั้นค่ะ</div><div class="row-sub">ตั้งค่าให้เข้าถึงได้ แล้วกดให้เป็นสาธารณะนะคะ</div></div>
-        <div class="row-chevron">›</div>
-      </div>
-      <div style="padding:0 16px 14px;">
-        <a href="https://drive.google.com/drive/folders/1seiNwrN1yiPfuZvGIP5hzEsLF_McdEBr?usp=drive_link" target="_blank" class="example-btn">
-          🗂 ดูตัวอย่างไฟล์ PNG ที่ถูกต้องค่ะ
-        </a>
-        <div class="no-dl">🚫 ไฟล์ตัวอย่างนี้เป็นลิขสิทธิ์ของร้านค่ะ ไม่อนุญาตให้นำไปใช้งานนะคะ</div>
-      </div>
-      <div class="slider-wrap">
-        <div class="slider-track" id="track-s100">
-          <div class="slide"><img src="https://i.ibb.co/1tNv1h0K/1.png"  alt="step 1"></div>
-          <div class="slide"><img src="https://i.ibb.co/r1N9H06/2.png"   alt="step 2"></div>
-          <div class="slide"><img src="https://i.ibb.co/wZFZ4vz5/3.png"  alt="step 3"></div>
-          <div class="slide"><img src="https://i.ibb.co/HfB1gnxP/4.png"  alt="step 4"></div>
-          <div class="slide"><img src="https://i.ibb.co/ds4PNWzj/5.png"  alt="step 5"></div>
-          <div class="slide"><img src="https://i.ibb.co/S7WF6Y8j/6.png"  alt="step 6"></div>
-          <div class="slide"><img src="https://i.ibb.co/QWnCmvs/7.png"   alt="step 7"></div>
-          <div class="slide"><img src="https://i.ibb.co/HL1j1QtB/8.jpg"  alt="step 8"></div>
-          <div class="slide"><img src="https://i.ibb.co/v46gTHhn/10.png" alt="step 9"></div>
-          <div class="slide"><img src="https://i.ibb.co/mCp7vK77/11.png" alt="step 10"></div>
-        </div>
-        <button class="slide-btn slide-prev" onclick="slide('s100',-1)">‹</button>
-        <button class="slide-btn slide-next" onclick="slide('s100',1)">›</button>
-        <div class="slide-counter" id="counter-s100">1 / 10</div>
-        <div class="slide-dots" id="dots-s100"></div>
-      </div>
-    </div>
-    <div class="warn-box" style="margin-top:10px;">
-      <div class="warn-ico">⚠️</div>
-      <div class="warn-body">
-        <div class="warn-title">ตรวจสอบก่อนส่งนะคะ</div>
-        <div class="warn-list">✅ ขนาดงาน &nbsp;·&nbsp; ✅ แบบเคลือบ &nbsp;·&nbsp; ✅ จำนวนแผ่น</div>
-      </div>
-    </div>
+  <div class="footer">
+    <p>© <span class="brand">Polaroid Tamsung</span> — โพลารอยด์ตามสั่ง</p>
   </div>
 
-  <!-- SECTION 3 -->
-  <div id="sec-sticker50">
-    <div class="sec-label">สติ๊กเกอร์ชีท · 50%</div>
-    <div class="ios-card">
-      <div class="ios-row" style="border-bottom:none;">
-        <div class="row-icon icon-gray">📄</div>
-        <div class="row-body"><div class="row-title">สำหรับงานสตก.ชีทค่ะ</div><div class="row-sub">ดูตัวอย่างด้านล่างได้เลยนะคะ</div></div>
-      </div>
-      <div style="padding:0 16px 14px;">
-        <a href="https://drive.google.com/drive/folders/1SE_KCvvGkbjfEvRRE2ZZEpwcQl8BfqrL?usp=drive_link" target="_blank" class="example-btn">
-          🗂 ดูตัวอย่างไฟล์ PNG ที่ถูกต้องค่ะ
-        </a>
-        <div class="no-dl">🚫 ไฟล์ตัวอย่างนี้เป็นลิขสิทธิ์ของร้านค่ะ ไม่อนุญาตให้นำไปใช้งานนะคะ</div>
-      </div>
-      <div class="slider-wrap">
-        <div class="slider-track" id="track-s50">
-          <div class="slide"><img src="https://i.ibb.co/mC4g8Zyj/9-STICKER-50.jpg" alt="สตก.ชีท 50%"></div>
-        </div>
-        <div class="slide-dots" id="dots-s50"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 4: TEMPLATES -->
-  <div id="sec-template">
-    <div class="sec-label">สร้างเทมเพลตขนาดกำหนดเอง</div>
-    <div class="ios-card" style="padding:16px;">
-      <div class="gen-row">
-        <div class="gen-field">
-          <label>กว้าง</label>
-          <input id="genW" type="number" step="0.01" value="2" inputmode="decimal" oninput="genCalc()">
-        </div>
-        <div class="gen-field">
-          <label>สูง</label>
-          <input id="genH" type="number" step="0.01" value="6" inputmode="decimal" oninput="genCalc()">
-        </div>
-      </div>
-      <div class="gen-field">
-        <label>หน่วย</label>
-        <select id="genUnit" onchange="genCalc()">
-          <option value="in" selected>นิ้ว</option>
-          <option value="cm">เซนติเมตร</option>
-        </select>
-      </div>
-      <div class="gen-dpi"><span>ความละเอียด</span><span>300 DPI</span></div>
-      <p id="genErr" class="gen-err">ขนาดต้องอยู่ระหว่าง 1.5x1.5 นิ้ว ถึง A4 (8.27x11.69 นิ้ว) ค่ะ</p>
-      <button id="genBtn" class="gen-btn" onclick="genDownload()">⬇️ ดาวน์โหลดเทมเพลต</button>
-      <div class="gen-note">
-        <p>💾 เซฟหน้ากระดาษนี้ไปออกแบบต่อได้เลย ใช้งานกับโปรแกรมที่ถนัด เช่น Canva, Photoshop, ibis Paint หรือโปรแกรมอื่น ๆ</p>
-        <p>✂️ งานสติ๊กเกอร์/ไดคัท → ปิดการมองเห็นเลเยอร์พื้นหลัง (สีขาว) ก่อนเซฟ แล้วเซฟเป็นไฟล์ <b>PNG</b></p>
-        <p>📷 งานรูปภาพ/โพลารอยด์ → เซฟเป็นไฟล์ <b>JPG</b> ได้เลย</p>
-      </div>
-    </div>
-
-    <div class="sec-label" style="margin-top:24px;">เทมเพลตที่มีอยู่แล้ว</div>
-    <div class="ios-card" style="padding:16px;">
-      <div class="tpl-search">
-        <span class="tpl-search-ico">🔍</span>
-        <input id="tplSearch" type="text" placeholder="ค้นหาเทมเพลต เช่น โพลารอยด์ 2x6" oninput="tplFilter()">
-      </div>
-      <div class="tpl-pills" id="tplPills"></div>
-      <p class="tpl-count" id="tplCount"></p>
-      <div class="tpl-list" id="tplList"></div>
-      <p class="tpl-empty" id="tplEmpty">ไม่พบเทมเพลตที่ค้นหาค่ะ</p>
-    </div>
-  </div>
-
-</div>
-
-<div class="footer">
-  <div class="footer-brand">Polaroid Tamsung 🩷</div>
-  เพื่อป้องกันความผิดพลาดในการผลิต<br>หากมีข้อสงสัยทักมาถามได้เลยค่ะ
-</div>
-
-<script>
-const COUNTS = {photo:2, s100:10, s50:1};
-const state = {photo:0, s100:0, s50:0};
-
-function buildDots(key) {
-  const wrap = document.getElementById('dots-'+key);
-  if (!wrap) return;
-  wrap.innerHTML = '';
-  for (let i = 0; i < COUNTS[key]; i++) {
-    const d = document.createElement('div');
-    d.className = 'dot' + (i===0?' active':'');
-    d.onclick = () => goSlide(key, i);
-    wrap.appendChild(d);
-  }
-}
-
-function goSlide(key, idx) {
-  state[key] = idx;
-  const track = document.getElementById('track-'+key);
-  track.scrollLeft = track.offsetWidth * idx;
-  const dots = document.querySelectorAll('#dots-'+key+' .dot');
-  dots.forEach((d,i) => d.classList.toggle('active', i===idx));
-  const counter = document.getElementById('counter-'+key);
-  if (counter) counter.textContent = (idx+1)+' / '+COUNTS[key];
-}
-
-function slide(key, dir) {
-  const next = (state[key] + dir + COUNTS[key]) % COUNTS[key];
-  goSlide(key, next);
-}
-
-// swipe support
-function addSwipe(key) {
-  const track = document.getElementById('track-'+key);
-  if (!track) return;
-  let startX = 0;
-  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
-  track.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 40) slide(key, dx < 0 ? 1 : -1);
-  }, {passive:true});
-}
-
-['photo','s100','s50'].forEach(k => { buildDots(k); addSwipe(k); });
-
-// anchor active on scroll
-const sections = ['sec-photo','sec-sticker100','sec-sticker50','sec-template'];
-const pills = document.querySelectorAll('.anchor-pill');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const id = entry.target.id;
-      pills.forEach(p => p.classList.toggle('active', p.getAttribute('href')==='#'+id));
-    }
-  });
-}, {rootMargin:'-30% 0px -60% 0px'});
-sections.forEach(id => { const el = document.getElementById(id); if(el) observer.observe(el); });
-
-document.querySelectorAll('.anchor-pill').forEach(pill => {
-  pill.addEventListener('click', e => {
-    e.preventDefault();
-    const target = document.querySelector(pill.getAttribute('href'));
-    if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
-  });
-});
-
-// ── TEMPLATE GENERATOR ──
-const GEN_MIN_IN = 1.5;
-const GEN_MAX_W_IN = 8.27;
-const GEN_MAX_H_IN = 11.69;
-const GEN_DPI = 300;
-
-function genToInches(val, unit) {
-  return unit === 'cm' ? val / 2.54 : val;
-}
-
-function genCalc() {
-  const w = parseFloat(document.getElementById('genW').value) || 0;
-  const h = parseFloat(document.getElementById('genH').value) || 0;
-  const unit = document.getElementById('genUnit').value;
-  const wIn = genToInches(w, unit);
-  const hIn = genToInches(h, unit);
-  const valid = wIn >= GEN_MIN_IN && hIn >= GEN_MIN_IN && wIn <= GEN_MAX_W_IN && hIn <= GEN_MAX_H_IN;
-  document.getElementById('genErr').style.display = valid ? 'none' : 'block';
-  document.getElementById('genBtn').disabled = !valid;
-}
-
-function genDownload() {
-  const w = parseFloat(document.getElementById('genW').value) || 0;
-  const h = parseFloat(document.getElementById('genH').value) || 0;
-  const unit = document.getElementById('genUnit').value;
-  const wIn = genToInches(w, unit);
-  const hIn = genToInches(h, unit);
-  const pxW = Math.round(wIn * GEN_DPI);
-  const pxH = Math.round(hIn * GEN_DPI);
-
-  const canvas = document.createElement('canvas');
-  canvas.width = pxW;
-  canvas.height = pxH;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, pxW, pxH);
-
-  canvas.toBlob(blob => {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'PT_template_' + pxW + 'x' + pxH + '.jpg';
-    a.click();
-    URL.revokeObjectURL(url);
-  }, 'image/jpeg', 1.0);
-}
-
-genCalc();
-
-// ── TEMPLATE LIST ──
-const tplData = [
-  {name:"2x6 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1S-tAg1hO0DI5M2tV9wZPvkVbZhIGGNeT?usp=drive_link"},
-  {name:"2x3 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1iZDf2-sWsWzGO01lLqymJ3mhv6k6nxrW?usp=drive_link"},
-  {name:"2x4 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1isoWJWY5pKs-H1QB-bAG0WgqYgNqmg6g?usp=drive_link"},
-  {name:"การ์ดพับ", cat:"รูป", url:"https://drive.google.com/drive/folders/1HbHxDVmA6Fs2EXzNm-6uyClvLPducmP3?usp=drive_link"},
-  {name:"ตั๋วไดคัท", cat:"รูป", url:"https://drive.google.com/drive/folders/1nq1hlUT2fxe_RF5rZZ3NZIF6b5FdZVYp?usp=drive_link"},
-  {name:"ยาดมโป๊ยเซียน", cat:"STICKER", url:"https://drive.google.com/drive/folders/1K1fA9c5l6iCaIhEsCp9Xr8iMofuoQPgj?usp=drive_link"},
-  {name:"ยาดมหงส์ไทย", cat:"STICKER", url:"https://drive.google.com/drive/folders/1p8VGg4DdyxKgaYDssFH7l8qmNDB_mZyj?usp=drive_link"},
-  {name:"STICKER ติดบัตร ATM", cat:"STICKER", url:"https://drive.google.com/drive/folders/1gD-vyFnWLYfSQqFr7rq8xQgcmENKuxDj?usp=drive_link"},
-  {name:"ขนาด 3.5x5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1QksZHw-pbzjj7Phi-kwSqDIo8xTOKhez/view?usp=drive_link"},
-  {name:"ขนาด 3x3 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1aDYCrxdp58OnQL9a-frKIN4EIHdI6Stw/view?usp=drive_link"},
-  {name:"ขนาด 3x4 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1Wn10k5sG3_vvn9OUJgPt4kbPrs0dN_C8/view?usp=drive_link"},
-  {name:"หัวแพ็ก 3x1.5 นิ้ว (ออกแบบ 2 ชิ้น หน้า+หลัง)", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1YnTzk35U3lv94vQvxkjmrpQJhUF7l9P4/view?usp=drive_link"},
-  {name:"หัวแพ็ก 5x1.5 นิ้ว (ออกแบบ 2 ชิ้น หน้า+หลัง สำหรับแพ็ก 4x6 นิ้วขึ้นไป)", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1LW7C7glNhWgRkRNvmZjuIlrl5hjEr7l9/view?usp=drive_link"},
-  {name:"กระดาษรอง 3x3 นิ้ว", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1PHVIETic4ipBKJqiZK2C0aZh7Et3FQZu/view?usp=drive_link"},
-  {name:"พวงกุญแจรูปภาพ", cat:"พวงกุญแจ", url:"https://drive.google.com/file/d/1_MsQNbZClkxY3z_tZKGV2bvG2Ofr9aMl/view?usp=drive_link"},
-  {name:"ไอดี 8 ช่อง (4x6 นิ้ว)", cat:"รูป", url:"https://drive.google.com/file/d/13hElWeJ5DekEW0sdMsJVa18wWbZS0FoR/view?usp=drive_link"},
-  {name:"รูปอัด 4x6 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1S9aPIOh4_rxZDdV0yE5Fq5azspspnsLY/view?usp=drive_link"},
-  {name:"ไอดี 4 ช่อง (6x8 cm)", cat:"รูป", url:"https://drive.google.com/file/d/15QhroqG_J_D3FveQPOiWOgESE3FX2yHQ/view?usp=drive_link"},
-  {name:"รูปติดบัตร 2 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1DZgEsZetKij-wuW3cPV_v6RwoO7cp-hv/view?usp=drive_link"},
-  {name:"รูปติดบัตร 1 นิ้ว / 1.5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/15nBn49KB6UziXDG8GG-J0XlkhZLb4ns_/view?usp=drive_link"},
-  {name:"Photocard", cat:"รูป", url:"https://drive.google.com/file/d/17V3FOa6hzaUhLFYGvK8ZbiEfAPaihPvX/view?usp=drive_link"},
-  {name:"รูปอัด 2.5x3.5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1_asgtPvs3vO9PiK5WX333RvHKGmZ9qHI/view?usp=drive_link"}
-];
-
-const tplCats = ["ทั้งหมด","รูป","STICKER","แพ็กเกจจิ้ง","พวงกุญแจ"];
-let tplActiveCat = "ทั้งหมด";
-
-function tplBuildPills() {
-  const wrap = document.getElementById('tplPills');
-  wrap.innerHTML = '';
-  tplCats.forEach(c => {
-    const pill = document.createElement('div');
-    pill.className = 'tpl-pill' + (c === tplActiveCat ? ' active' : '');
-    pill.textContent = c;
-    pill.onclick = () => { tplActiveCat = c; tplBuildPills(); tplFilter(); };
-    wrap.appendChild(pill);
-  });
-}
-
-function tplRender(items) {
-  const list = document.getElementById('tplList');
-  const empty = document.getElementById('tplEmpty');
-  const count = document.getElementById('tplCount');
-  list.innerHTML = '';
-  count.textContent = items.length + ' เทมเพลต';
-  if (items.length === 0) { empty.style.display = 'block'; return; }
-  empty.style.display = 'none';
-  items.forEach(t => {
-    const isFolder = t.url.includes('/folders/');
-    const row = document.createElement('a');
-    row.href = t.url;
-    row.target = '_blank';
-    row.className = 'tpl-row';
-    row.innerHTML = `<span class="tpl-row-ico">${isFolder ? '📁' : '📄'}</span><span class="tpl-row-name">${t.name}</span><span class="tpl-row-arrow">›</span>`;
-    list.appendChild(row);
-  });
-}
-
-function tplFilter() {
-  const q = document.getElementById('tplSearch').value.trim().toLowerCase();
-  let filtered = tplActiveCat === "ทั้งหมด" ? tplData : tplData.filter(t => t.cat === tplActiveCat);
-  if (q) filtered = filtered.filter(t => t.name.toLowerCase().includes(q));
-  tplRender(filtered);
-}
-
-tplBuildPills();
-tplRender(tplData);
-</script>
 </body>
 </html>
