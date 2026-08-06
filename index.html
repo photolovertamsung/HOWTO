@@ -44,8 +44,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 24px 18px;
+    padding: 32px 18px 40px;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -193,6 +192,123 @@
     border-radius: 20px;
   }
 
+  /* ── TEMPLATE SECTION ── */
+  .board-tpl { margin-top: 22px; }
+
+  .tpl-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 2.5px solid var(--card-border);
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .tpl-search-ico { font-size: 15px; flex: 0 0 auto; }
+  .tpl-search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: "Mali", sans-serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    width: 100%;
+  }
+  .tpl-search input::placeholder { color: #a89e93; }
+
+  .tpl-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .tpl-pills::-webkit-scrollbar { display: none; }
+
+  .tpl-pill {
+    flex: 0 0 auto;
+    font-family: "Baloo Thambi 2", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 2px solid var(--card-border);
+    background: #ffffff;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.12s ease;
+    user-select: none;
+  }
+  .tpl-pill.active {
+    background: var(--pink);
+    box-shadow: 2px 3px 0 rgba(43,38,32,0.9);
+    transform: translate(-1px,-1px);
+  }
+
+  .tpl-count {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 0 0 10px 2px;
+  }
+
+  .tpl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .tpl-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 2px 2px 0 rgba(43,38,32,0.85);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .tpl-row:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 rgba(43,38,32,0.9);
+  }
+  @media (hover: hover) {
+    .tpl-row:hover {
+      transform: translate(-1px,-1px);
+      box-shadow: 3px 3px 0 rgba(43,38,32,0.9);
+    }
+  }
+  .tpl-row-ico { font-size: 17px; flex: 0 0 auto; }
+  .tpl-row-name {
+    flex: 1 1 auto;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .tpl-row-arrow {
+    flex: 0 0 auto;
+    color: #a89e93;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .tpl-empty {
+    display: none;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    padding: 18px 0 6px;
+  }
+
   .footer {
     margin-top: 18px;
     text-align: center;
@@ -282,9 +398,100 @@
     </div>
   </div>
 
+  <div class="board board-tpl">
+    <div class="tag">เทมเพลต 📁</div>
+
+    <div class="top" style="margin-bottom:16px;">
+      <h1 style="font-size:20px;">เทมเพลตที่มีอยู่แล้ว</h1>
+      <p class="subtitle">ค้นหาหรือเลือกหมวดเพื่อดาวน์โหลดเทมเพลตได้เลยค่ะ</p>
+    </div>
+
+    <div class="tpl-search">
+      <span class="tpl-search-ico">🔍</span>
+      <input id="tplSearch" type="text" placeholder="ค้นหาเทมเพลต เช่น โพลารอยด์ 2x6" oninput="tplFilter()">
+    </div>
+
+    <div class="tpl-pills" id="tplPills"></div>
+    <p class="tpl-count" id="tplCount"></p>
+    <div class="tpl-list" id="tplList"></div>
+    <p class="tpl-empty" id="tplEmpty">ไม่พบเทมเพลตที่ค้นหาค่ะ</p>
+  </div>
+
   <div class="footer">
     <p>© <span class="brand">Polaroid Tamsung</span> — โพลารอยด์ตามสั่ง</p>
   </div>
+
+<script>
+const tplData = [
+  {name:"2x6 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1S-tAg1hO0DI5M2tV9wZPvkVbZhIGGNeT?usp=drive_link"},
+  {name:"2x3 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1iZDf2-sWsWzGO01lLqymJ3mhv6k6nxrW?usp=drive_link"},
+  {name:"2x4 นิ้ว กรอบโพลารอดย์", cat:"รูป", url:"https://drive.google.com/drive/folders/1isoWJWY5pKs-H1QB-bAG0WgqYgNqmg6g?usp=drive_link"},
+  {name:"การ์ดพับ", cat:"รูป", url:"https://drive.google.com/drive/folders/1HbHxDVmA6Fs2EXzNm-6uyClvLPducmP3?usp=drive_link"},
+  {name:"ตั๋วไดคัท", cat:"รูป", url:"https://drive.google.com/drive/folders/1nq1hlUT2fxe_RF5rZZ3NZIF6b5FdZVYp?usp=drive_link"},
+  {name:"ยาดมโป๊ยเซียน", cat:"STICKER", url:"https://drive.google.com/drive/folders/1K1fA9c5l6iCaIhEsCp9Xr8iMofuoQPgj?usp=drive_link"},
+  {name:"ยาดมหงส์ไทย", cat:"STICKER", url:"https://drive.google.com/drive/folders/1p8VGg4DdyxKgaYDssFH7l8qmNDB_mZyj?usp=drive_link"},
+  {name:"STICKER ติดบัตร ATM", cat:"STICKER", url:"https://drive.google.com/drive/folders/1gD-vyFnWLYfSQqFr7rq8xQgcmENKuxDj?usp=drive_link"},
+  {name:"ขนาด 3.5x5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1QksZHw-pbzjj7Phi-kwSqDIo8xTOKhez/view?usp=drive_link"},
+  {name:"ขนาด 3x3 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1aDYCrxdp58OnQL9a-frKIN4EIHdI6Stw/view?usp=drive_link"},
+  {name:"ขนาด 3x4 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1Wn10k5sG3_vvn9OUJgPt4kbPrs0dN_C8/view?usp=drive_link"},
+  {name:"หัวแพ็ก 3x1.5 นิ้ว (ออกแบบ 2 ชิ้น หน้า+หลัง)", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1YnTzk35U3lv94vQvxkjmrpQJhUF7l9P4/view?usp=drive_link"},
+  {name:"หัวแพ็ก 5x1.5 นิ้ว (ออกแบบ 2 ชิ้น หน้า+หลัง สำหรับแพ็ก 4x6 นิ้วขึ้นไป)", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1LW7C7glNhWgRkRNvmZjuIlrl5hjEr7l9/view?usp=drive_link"},
+  {name:"กระดาษรอง 3x3 นิ้ว", cat:"แพ็กเกจจิ้ง", url:"https://drive.google.com/file/d/1PHVIETic4ipBKJqiZK2C0aZh7Et3FQZu/view?usp=drive_link"},
+  {name:"พวงกุญแจรูปภาพ", cat:"พวงกุญแจ", url:"https://drive.google.com/file/d/1_MsQNbZClkxY3z_tZKGV2bvG2Ofr9aMl/view?usp=drive_link"},
+  {name:"ไอดี 8 ช่อง (4x6 นิ้ว)", cat:"รูป", url:"https://drive.google.com/file/d/13hElWeJ5DekEW0sdMsJVa18wWbZS0FoR/view?usp=drive_link"},
+  {name:"รูปอัด 4x6 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1S9aPIOh4_rxZDdV0yE5Fq5azspspnsLY/view?usp=drive_link"},
+  {name:"ไอดี 4 ช่อง (6x8 cm)", cat:"รูป", url:"https://drive.google.com/file/d/15QhroqG_J_D3FveQPOiWOgESE3FX2yHQ/view?usp=drive_link"},
+  {name:"รูปติดบัตร 2 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1DZgEsZetKij-wuW3cPV_v6RwoO7cp-hv/view?usp=drive_link"},
+  {name:"รูปติดบัตร 1 นิ้ว / 1.5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/15nBn49KB6UziXDG8GG-J0XlkhZLb4ns_/view?usp=drive_link"},
+  {name:"Photocard", cat:"รูป", url:"https://drive.google.com/file/d/17V3FOa6hzaUhLFYGvK8ZbiEfAPaihPvX/view?usp=drive_link"},
+  {name:"รูปอัด 2.5x3.5 นิ้ว", cat:"รูป", url:"https://drive.google.com/file/d/1_asgtPvs3vO9PiK5WX333RvHKGmZ9qHI/view?usp=drive_link"}
+];
+
+const tplCats = ["ทั้งหมด","รูป","STICKER","แพ็กเกจจิ้ง","พวงกุญแจ"];
+let tplActiveCat = "ทั้งหมด";
+
+function tplBuildPills() {
+  const wrap = document.getElementById('tplPills');
+  wrap.innerHTML = '';
+  tplCats.forEach(c => {
+    const pill = document.createElement('div');
+    pill.className = 'tpl-pill' + (c === tplActiveCat ? ' active' : '');
+    pill.textContent = c;
+    pill.onclick = () => { tplActiveCat = c; tplBuildPills(); tplFilter(); };
+    wrap.appendChild(pill);
+  });
+}
+
+function tplRender(items) {
+  const list = document.getElementById('tplList');
+  const empty = document.getElementById('tplEmpty');
+  const count = document.getElementById('tplCount');
+  list.innerHTML = '';
+  count.textContent = items.length + ' เทมเพลต';
+  if (items.length === 0) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  items.forEach(t => {
+    const isFolder = t.url.includes('/folders/');
+    const row = document.createElement('a');
+    row.href = t.url;
+    row.target = '_blank';
+    row.rel = 'noopener';
+    row.className = 'tpl-row';
+    row.innerHTML = `<span class="tpl-row-ico">${isFolder ? '📁' : '📄'}</span><span class="tpl-row-name">${t.name}</span><span class="tpl-row-arrow">›</span>`;
+    list.appendChild(row);
+  });
+}
+
+function tplFilter() {
+  const q = document.getElementById('tplSearch').value.trim().toLowerCase();
+  let filtered = tplActiveCat === "ทั้งหมด" ? tplData : tplData.filter(t => t.cat === tplActiveCat);
+  if (q) filtered = filtered.filter(t => t.name.toLowerCase().includes(q));
+  tplRender(filtered);
+}
+
+tplBuildPills();
+tplRender(tplData);
+</script>
 
 </body>
 </html>
