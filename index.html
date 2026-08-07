@@ -219,35 +219,52 @@
   }
   .tpl-search input::placeholder { color: #a89e93; }
 
-  .tpl-pills {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 4px;
+  .tpl-select-wrap {
+    position: relative;
     margin-bottom: 12px;
-    scrollbar-width: none;
   }
-  .tpl-pills::-webkit-scrollbar { display: none; }
 
-  .tpl-pill {
-    flex: 0 0 auto;
+  .tpl-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 100%;
     font-family: "Baloo Thambi 2", sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 7px 14px;
-    border-radius: 20px;
-    border: 2px solid var(--card-border);
-    background: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
     color: var(--ink);
+    background: var(--butter);
+    border: 2.5px solid var(--card-border);
+    border-radius: 14px;
+    padding: 10px 38px 10px 16px;
+    box-shadow: var(--shadow-sm);
     cursor: pointer;
-    white-space: nowrap;
-    transition: transform 0.12s ease;
-    user-select: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
   }
-  .tpl-pill.active {
-    background: var(--pink);
-    box-shadow: 2px 3px 0 rgba(43,38,32,0.9);
-    transform: translate(-1px,-1px);
+  .tpl-select:active,
+  .tpl-select:focus {
+    outline: none;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 rgba(43,38,32,0.9);
+  }
+  @media (hover: hover) {
+    .tpl-select:hover {
+      transform: translate(-1px,-1px);
+      box-shadow: 3px 3px 0 rgba(43,38,32,0.9);
+    }
+  }
+
+  .tpl-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-right: 2.5px solid var(--card-border);
+    border-bottom: 2.5px solid var(--card-border);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
   }
 
   .tpl-count {
@@ -257,10 +274,27 @@
     margin: 0 0 10px 2px;
   }
 
+  .tpl-hint {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    padding: 20px 8px 10px;
+  }
+
   .tpl-list {
     display: flex;
     flex-direction: column;
     gap: 9px;
+  }
+
+  @keyframes tplExpand {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .tpl-list.reveal,
+  .tpl-count.reveal {
+    animation: tplExpand 0.28s ease both;
   }
 
   .tpl-row {
@@ -371,7 +405,7 @@
         </div>
         <div class="card-body">
           <p class="card-title">สติ๊กเกอร์ไดคัต 50%</p>
-          <p class="card-desc">วิธีเตรียมไฟล์สติ๊กเกอร์ไดคัต50%</p>
+          <p class="card-desc">วิธีเตรียมไฟล์สติ๊กเกอร์ไดคัตขนาดครึ่งแผ่น</p>
         </div>
         <div class="chevron">
           <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#2b2620" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -388,7 +422,7 @@
         </div>
         <div class="card-body">
           <p class="card-title">สติ๊กเกอร์ไดคัต 100%</p>
-          <p class="card-desc">วิธีเตรียมไฟล์สติ๊กเกอร์ไดคัต100%</p>
+          <p class="card-desc">วิธีเตรียมไฟล์สติ๊กเกอร์ไดคัตขนาดเต็มแผ่น</p>
         </div>
         <div class="chevron">
           <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#2b2620" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -402,18 +436,21 @@
     <div class="tag">เทมเพลต 📁</div>
 
     <div class="top" style="margin-bottom:16px;">
-      <h1 style="font-size:20px;">เทมเพลต</h1>
+      <h1 style="font-size:20px;">เทมเพลตที่มีอยู่แล้ว</h1>
       <p class="subtitle">ค้นหาหรือเลือกหมวดเพื่อดาวน์โหลดเทมเพลตได้เลยค่ะ</p>
     </div>
 
     <div class="tpl-search">
       <span class="tpl-search-ico">🔍</span>
-      <input id="tplSearch" type="text" placeholder="ค้นหาเทมเพลต เช่น โพลารอยด์ 2x6" oninput="tplFilter()">
+      <input id="tplSearch" type="text" placeholder="ค้นหาเทมเพลต เช่น โพลารอยด์ 2x6" oninput="tplReveal(); tplFilter();">
     </div>
 
-    <div class="tpl-pills" id="tplPills"></div>
-    <p class="tpl-count" id="tplCount"></p>
-    <div class="tpl-list" id="tplList"></div>
+    <div class="tpl-select-wrap">
+      <select class="tpl-select" id="tplSelect" onchange="tplActiveCat = this.value; tplReveal(); tplFilter();"></select>
+    </div>
+    <p class="tpl-hint" id="tplHint">👆 เลือกหมวดหมู่ หรือพิมพ์ค้นหาเพื่อดูเทมเพลตค่ะ</p>
+    <p class="tpl-count" id="tplCount" style="display:none;"></p>
+    <div class="tpl-list" id="tplList" style="display:none;"></div>
     <p class="tpl-empty" id="tplEmpty">ไม่พบเทมเพลตที่ค้นหาค่ะ</p>
   </div>
 
@@ -450,15 +487,15 @@ const tplData = [
 const tplCats = ["ทั้งหมด","รูป","STICKER","แพ็กเกจจิ้ง","พวงกุญแจ"];
 let tplActiveCat = "ทั้งหมด";
 
-function tplBuildPills() {
-  const wrap = document.getElementById('tplPills');
-  wrap.innerHTML = '';
+function tplBuildSelect() {
+  const sel = document.getElementById('tplSelect');
+  sel.innerHTML = '';
   tplCats.forEach(c => {
-    const pill = document.createElement('div');
-    pill.className = 'tpl-pill' + (c === tplActiveCat ? ' active' : '');
-    pill.textContent = c;
-    pill.onclick = () => { tplActiveCat = c; tplBuildPills(); tplFilter(); };
-    wrap.appendChild(pill);
+    const opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    if (c === tplActiveCat) opt.selected = true;
+    sel.appendChild(opt);
   });
 }
 
@@ -482,6 +519,20 @@ function tplRender(items) {
   });
 }
 
+let tplRevealed = false;
+
+function tplReveal() {
+  if (tplRevealed) return;
+  tplRevealed = true;
+  document.getElementById('tplHint').style.display = 'none';
+  const list = document.getElementById('tplList');
+  const count = document.getElementById('tplCount');
+  list.style.display = 'flex';
+  count.style.display = 'block';
+  list.classList.add('reveal');
+  count.classList.add('reveal');
+}
+
 function tplFilter() {
   const q = document.getElementById('tplSearch').value.trim().toLowerCase();
   let filtered = tplActiveCat === "ทั้งหมด" ? tplData : tplData.filter(t => t.cat === tplActiveCat);
@@ -489,8 +540,7 @@ function tplFilter() {
   tplRender(filtered);
 }
 
-tplBuildPills();
-tplRender(tplData);
+tplBuildSelect();
 </script>
 
 </body>
