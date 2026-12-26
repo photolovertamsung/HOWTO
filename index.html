@@ -19,6 +19,23 @@ a:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
 .nav button{width:44px;height:44px;border:1.5px solid #e3cfc4;border-radius:50%;background:#fff;color:#55392d;font:24px/1 Sarabun,sans-serif;padding:0 0 3px;cursor:pointer;touch-action:manipulation}
 .nav button:disabled{opacity:.35;cursor:default}
 .nav button:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
+.how{margin-top:10px;min-height:44px;width:100%;padding:0 10px;border:1.5px solid #55392d;border-radius:999px;background:#fff;color:#55392d;font:600 15px Sarabun,sans-serif;cursor:pointer;touch-action:manipulation}
+.how:active{transform:scale(.97)}
+.pop{position:fixed;inset:0;z-index:9;background:#1c1310b3;display:flex;align-items:flex-end;justify-content:center;font:16px/1.5 Sarabun,sans-serif;color:#55392d}
+.sheet{width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow-y:auto;box-sizing:border-box;background:#fffbf0;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@media (min-width:600px){.pop{align-items:center}.sheet{border-radius:28px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{margin:0 0 12px;font:400 27px/1.3 JaoSaifon,Sarabun,sans-serif;letter-spacing:.04em;color:#1c1310}
+.sheet ol{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:10px}
+.sheet li{counter-increment:n;background:#fff;border-radius:20px;padding:12px 14px 12px 56px;position:relative;box-shadow:0 0 0 1px #f2e6dc}
+.sheet li::before{content:counter(n);position:absolute;left:13px;top:11px;width:30px;height:30px;border-radius:50%;background:#55392d;color:#fff;font-weight:700;line-height:30px;text-align:center}
+.sheet b{color:#1c1310}
+.sheet small{display:block;font-size:14px;color:#7a5d51}
+.sw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:15px}
+.sw i{font-style:normal;border-radius:10px;padding:4px 10px;background:#f2ece7;color:#7a5d51}
+.sw i:last-child{background:#d9f2c2;color:#1c1310;font-weight:700}
+.shut{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:999px;background:#55392d;color:#fff;font:600 17px Sarabun,sans-serif;cursor:pointer}
+.how:focus-visible,.shut:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){a{transition:none}}
 </style>
 </head>
@@ -129,7 +146,7 @@ a:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
 </section>
 <section style="background: #fff; border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 0 0 1px #f2e6dc, 0 6px 18px #56392c0d">
 <h2 style="margin: 0 0 10px; display: flex; align-items: center; gap: 11px; font: 400 25px/1.3 JaoSaifon, Sarabun, sans-serif; letter-spacing: 0.04em; color: #1c1310"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #55392d; color: #fff; font: 700 18px/36px Sarabun, sans-serif; letter-spacing: 0; text-align: center">4</span>ส่งลิงก์ให้ร้าน</h2>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“ทุกคนที่มีลิงก์”</span></span></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“สาธารณะ”</span></span><button type="button" class="how" data-how="drive" aria-label="วิธีตั้งค่า Google Drive">ตั้งค่ายังไง?</button></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span><button type="button" class="how" data-how="canva" aria-label="วิธีตั้งค่า Canva">ตั้งค่ายังไง?</button></div></div>
 <p style="margin: 12px 0 0">แปะลิงก์ในช่อง “ส่งลิงก์งาน” ตอนสั่งของ หรือส่งทาง LINE ร้านได้เลยค่ะ</p>
 
 </section>
@@ -170,7 +187,7 @@ a:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
 </section>
 <section style="background: #fff; border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 0 0 1px #f2e6dc, 0 6px 18px #56392c0d">
 <h2 style="margin: 0 0 10px; display: flex; align-items: center; gap: 11px; font: 400 25px/1.3 JaoSaifon, Sarabun, sans-serif; letter-spacing: 0.04em; color: #1c1310"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #55392d; color: #fff; font: 700 18px/36px Sarabun, sans-serif; letter-spacing: 0; text-align: center">4</span>ส่งลิงก์ให้ร้าน</h2>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“ทุกคนที่มีลิงก์”</span></span></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“สาธารณะ”</span></span><button type="button" class="how" data-how="drive" aria-label="วิธีตั้งค่า Google Drive">ตั้งค่ายังไง?</button></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span><button type="button" class="how" data-how="canva" aria-label="วิธีตั้งค่า Canva">ตั้งค่ายังไง?</button></div></div>
 <p style="margin: 12px 0 0">แปะลิงก์ในช่อง “ส่งลิงก์งาน” ตอนสั่งของ หรือส่งทาง LINE ร้านได้เลยค่ะ</p>
 
 </section>
@@ -217,7 +234,7 @@ a:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
 </section>
 <section style="background: #fff; border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 0 0 1px #f2e6dc, 0 6px 18px #56392c0d">
 <h2 style="margin: 0 0 10px; display: flex; align-items: center; gap: 11px; font: 400 25px/1.3 JaoSaifon, Sarabun, sans-serif; letter-spacing: 0.04em; color: #1c1310"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #55392d; color: #fff; font: 700 18px/36px Sarabun, sans-serif; letter-spacing: 0; text-align: center">5</span>ส่งลิงก์ให้ร้าน</h2>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“ทุกคนที่มีลิงก์”</span></span></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“สาธารณะ”</span></span><button type="button" class="how" data-how="drive" aria-label="วิธีตั้งค่า Google Drive">ตั้งค่ายังไง?</button></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span><button type="button" class="how" data-how="canva" aria-label="วิธีตั้งค่า Canva">ตั้งค่ายังไง?</button></div></div>
 <p style="margin: 12px 0 0">แปะลิงก์ในช่อง “ส่งลิงก์งาน” ตอนสั่งของ หรือส่งทาง LINE ร้านได้เลยค่ะ</p>
 
 </section>
@@ -254,7 +271,7 @@ a:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
 </section>
 <section style="background: #fff; border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 0 0 1px #f2e6dc, 0 6px 18px #56392c0d">
 <h2 style="margin: 0 0 10px; display: flex; align-items: center; gap: 11px; font: 400 25px/1.3 JaoSaifon, Sarabun, sans-serif; letter-spacing: 0.04em; color: #1c1310"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #55392d; color: #fff; font: 700 18px/36px Sarabun, sans-serif; letter-spacing: 0; text-align: center">4</span>ส่งลิงก์ให้ร้าน</h2>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“ทุกคนที่มีลิงก์”</span></span></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“สาธารณะ”</span></span><button type="button" class="how" data-how="drive" aria-label="วิธีตั้งค่า Google Drive">ตั้งค่ายังไง?</button></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span><button type="button" class="how" data-how="canva" aria-label="วิธีตั้งค่า Canva">ตั้งค่ายังไง?</button></div></div>
 <p style="margin: 12px 0 0">แปะลิงก์ในช่อง “ส่งลิงก์งาน” ตอนสั่งของ หรือส่งทาง LINE ร้านได้เลยค่ะ</p>
 
 </section>
@@ -289,7 +306,7 @@ a:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
 </section>
 <section style="background: #fff; border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 0 0 1px #f2e6dc, 0 6px 18px #56392c0d">
 <h2 style="margin: 0 0 10px; display: flex; align-items: center; gap: 11px; font: 400 25px/1.3 JaoSaifon, Sarabun, sans-serif; letter-spacing: 0.04em; color: #1c1310"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #55392d; color: #fff; font: 700 18px/36px Sarabun, sans-serif; letter-spacing: 0; text-align: center">4</span>ส่งลิงก์ให้ร้าน</h2>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“ทุกคนที่มีลิงก์”</span></span></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div style="background: #dcf0fb; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Google Drive</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">“สาธารณะ”</span></span><button type="button" class="how" data-how="drive" aria-label="วิธีตั้งค่า Google Drive">ตั้งค่ายังไง?</button></div><div style="background: #e6dcfa; border-radius: 18px; padding: 12px"><b style="display: block; font-size: 17px; color: #1c1310">Canva</b><span style="font-size: 15px; line-height: 1.45; display: block">แชร์ลิงก์ ตั้งเป็น <span style="white-space: nowrap">Can edit</span></span><button type="button" class="how" data-how="canva" aria-label="วิธีตั้งค่า Canva">ตั้งค่ายังไง?</button></div></div>
 <p style="margin: 12px 0 0">แปะลิงก์ในช่อง “ส่งลิงก์งาน” ตอนสั่งของ หรือส่งทาง LINE ร้านได้เลยค่ะ</p>
 
 </section>
@@ -297,6 +314,28 @@ a:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
 <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1BR4TAtsqaByvyJx3s6WUe4wOZWSIXgxF" style="margin-top: 18px; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #55392d; color: #fff; font: 400 23px/1.2 JaoSaifon, Sarabun, sans-serif; letter-spacing: 0.05em; text-decoration: none">ดูไฟล์ตัวอย่างใน Drive</a>
 </div>
 </main>
+<div class="pop" id="pop" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="วิธีตั้งค่าแชร์ลิงก์">
+<div id="how-drive" hidden>
+<h2>ตั้งค่า Google Drive</h2>
+<ol>
+<li>กด <b>⋮</b> ที่โฟลเดอร์งาน แล้วเลือก <b>“แชร์”</b></li>
+<li>ดูที่ <b>“สิทธิ์เข้าถึงทั่วไป”</b> แล้วเปลี่ยนเป็นสาธารณะ<div class="sw"><i>จำกัด</i>→<i>ทุกคนที่มีลิงก์</i></div></li>
+<li>กด <b>“คัดลอกลิงก์”</b> แล้วส่งให้ร้านได้เลยค่ะ</li>
+</ol>
+</div>
+<div id="how-canva" hidden>
+<h2>ตั้งค่า Canva</h2>
+<ol>
+<li>เปิดงาน แล้วกด <b>“แชร์”</b> ด้านบน</li>
+<li>ดูที่ <b>“ระดับการเข้าถึง”</b><div class="sw"><i>คุณเท่านั้นที่สามารถเข้าถึงได้</i>→<i>ทุกคนที่มีลิงก์</i></div></li>
+<li>เปลี่ยนสิทธิ์เป็นแก้ไขได้<div class="sw"><i>ดูได้</i>→<i>แก้ไขได้ (Can edit)</i></div></li>
+<li>กด <b>“คัดลอกลิงก์”</b> แล้วส่งให้ร้านได้เลยค่ะ</li>
+</ol>
+</div>
+<button type="button" class="shut" id="shut">เข้าใจแล้ว</button>
+</div>
+</div>
 <script>
 // เปลี่ยนหน้าตาม # ในลิงก์: #photo  #dc50  #dc100  #photobook  #pack
 (function(){
@@ -323,6 +362,22 @@ a:focus-visible{outline:3px solid #c39a54;outline-offset:2px}
     b[0].onclick=function(){go(-1)};b[1].onclick=function(){go(1)};
     s.addEventListener('scroll',upd,{passive:true});b[0].disabled=true;
   });
+  // ปุ่ม "ตั้งค่ายังไง?"
+  var pop=document.getElementById('pop'),last;
+  function close(){
+    if(pop.hidden)return;
+    pop.hidden=true;document.body.style.overflow='';if(last)last.focus({preventScroll:true});
+  }
+  document.querySelectorAll('.how').forEach(function(b){b.onclick=function(){
+    last=b;
+    ['drive','canva'].forEach(function(k){document.getElementById('how-'+k).hidden=k!==b.dataset.how});
+    pop.hidden=false;document.body.style.overflow='hidden';pop.firstElementChild.scrollTop=0;
+    document.getElementById('shut').focus({preventScroll:true});
+  }});
+  document.getElementById('shut').onclick=close;
+  pop.onclick=function(e){if(e.target===pop)close()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  addEventListener('hashchange',close);
   addEventListener('hashchange',show);show();
 })();
 </script>
